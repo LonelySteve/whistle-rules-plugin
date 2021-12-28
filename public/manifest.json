@@ -1,6 +1,6 @@
 {
   "name": "__MSG_extName__",
-  "version": "2.0.9",
+  "version": "2.1.0",
   "manifest_version": 2,
   "description": "__MSG_extDescription__",
   "icons": {
@@ -12,6 +12,12 @@
     ],
     "persistent": true
   },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["contentScript.js"]
+    }
+  ],
   "browser_action": {
     "default_title": "__MSG_titleAction__",
     "default_icon": "icon.png",
@@ -19,6 +25,8 @@
   },
   "default_locale": "zh_CN",
   "permissions": [
-    "proxy"
+    "proxy",
+    "contextMenus",
+    "tabs"
   ]
 }

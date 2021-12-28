@@ -74,5 +74,9 @@
   "disableTipBackground": {
     "message": "Is Whistle Proxy Enable: No",
     "description": ""
+  },
+  "shortcut": {
+    "message": "Click to set shortcut",
+    "description": ""
   }
 }

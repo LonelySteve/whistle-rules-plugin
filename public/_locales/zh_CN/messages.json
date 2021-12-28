@@ -74,5 +74,9 @@
   "disableTipBackground": {
     "message": "是否启用WHISTLE代理：否",
     "description": ""
+  },
+  "shortcut": {
+    "message": "点击设置快捷键",
+    "description": ""
   }
 }
