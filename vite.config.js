@@ -15,21 +15,6 @@ export default defineConfig({
         }),
     ],
     build: {
-        target: 'es2015',
-        rollupOptions: {
-            input: {
-                main: 'index.html',
-                background: 'src/background/index.js',
-                contentScript: 'src/contentScript/index.js'
-            },
-            output: {
-                manualChunks: {},
-                format:'cjs',
-                entryFileNames: ({name}) => {
-                    if (['background', 'contentScript'].includes(name)) return `${name}.js`;
-                    return 'assets/[name].[hash].js';
-                }
-            }
-        }
+        emptyOutDir: false
     }
 })

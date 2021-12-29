@@ -9,16 +9,18 @@ window.bProxy = proxy;
 window.bUtils = utils;
 window.bService = service;
 window.bContextMenu = contextMenu;
-(() => {
-    service.getInitInfo().catch(() => {
-        return proxy.disable()
-    }).finally(() => {
-        proxy.get()
-    });
+(async () => {
+    try {
+        await service.getInitInfo()
+    } catch (e) {
+        await proxy.disable()
+    } finally {
+        await proxy.get()
+    }
     chrome.tabs.onCreated.addListener(() => {
         contextMenu.setMenu();
     });
-    contextMenu.setMenu();
+    await contextMenu.setMenu();
 })();
 
 
