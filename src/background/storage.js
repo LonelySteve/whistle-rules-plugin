@@ -1,6 +1,6 @@
 export default {
     getApiUrl() {
-        return localStorage.getItem('whistle-api-url');
+        return localStorage.getItem('whistle-api-url') || 'http://localhost:8899';
     },
     setApiUrl(value) {
         try {
