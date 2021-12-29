@@ -12,12 +12,6 @@
     ],
     "persistent": true
   },
-  "content_scripts": [
-    {
-      "matches": ["*://*/*"],
-      "js": ["contentScript.js"]
-    }
-  ],
   "browser_action": {
     "default_title": "__MSG_titleAction__",
     "default_icon": "icon.png",
@@ -27,6 +21,7 @@
   "permissions": [
     "proxy",
     "contextMenus",
-    "tabs"
+    "tabs",
+    "*://*/*"
   ]
 }

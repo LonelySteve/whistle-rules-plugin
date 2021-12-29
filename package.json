@@ -3,14 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "npm run build:view && npm run build:background && npm run build:contentScript",
+    "build": "npm run build:view && npm run build:background",
     "build:view": "vite build -m production --emptyOutDir",
     "build:background": "vite build -m production --config vite.config.background.js",
-    "build:contentScript": "vite build -m production --config vite.config.contentScript.js",
-    "watch": "concurrently 'npm run watch:view' 'npm run watch:background' 'npm run watch:contentScript'",
+    "watch": "concurrently 'npm run watch:view' 'npm run watch:background'",
     "watch:view": "vite build -w -m production",
-    "watch:background": "vite build -w -m production --config vite.config.background.js",
-    "watch:contentScript": "vite build -w -m production --config vite.config.contentScript.js"
+    "watch:background": "vite build -w -m production --config vite.config.background.js"
   },
   "dependencies": {
     "@vueuse/core": "^7.3.0",

@@ -1,7 +1,13 @@
 import proxy from "./proxy";
 import service from "./service";
 import storage from "./storage";
+import utils from "./utils";
 
+const checkRefreshPage = async () => {
+    if (storage.get('auto-refresh') === 'true' && await proxy.get()) {
+        utils.refreshCurrentPage();
+    }
+}
 export default {
     async setMenu() {
         const {
@@ -16,8 +22,9 @@ export default {
             type: "checkbox",
             title: chrome.i18n.getMessage('defaultRule'),
             checked: !defaultRulesIsDisabled,
-            onclick({checked}) {
-                service.changeDefaultRule(!!checked);
+            async onclick({checked}) {
+                await service.changeDefaultRule(!!checked);
+                await checkRefreshPage();
             }
         })
         chrome.contextMenus.create({type: 'separator'});
@@ -26,8 +33,9 @@ export default {
                 title: rule.name,
                 type: 'checkbox',
                 checked: rule.selected,
-                onclick({checked}) {
-                    service.setRuleEnable(rule, !!checked);
+                async onclick({checked}) {
+                    await service.setRuleEnable(rule, !!checked);
+                    await checkRefreshPage();
                 }
             });
         });

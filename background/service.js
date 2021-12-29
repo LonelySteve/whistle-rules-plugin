@@ -1,6 +1,5 @@
 import axios from "axios";
 import storage from "./storage";
-import contextMenu from "./contextMenu";
 
 let clientId;
 let defaultRules;
