@@ -22,6 +22,8 @@ export default {
             type: "checkbox",
             title: chrome.i18n.getMessage('defaultRule'),
             checked: !defaultRulesIsDisabled,
+            contexts:['all'],
+            documentUrlPatterns: ['http://*/*', 'https://*/*', 'file://*/*'],
             async onclick({checked}) {
                 await service.changeDefaultRule(!!checked);
                 await checkRefreshPage();
@@ -33,6 +35,8 @@ export default {
                 title: rule.name,
                 type: 'checkbox',
                 checked: rule.selected,
+                contexts:['all'],
+                documentUrlPatterns: ['http://*/*', 'https://*/*', 'file://*/*'],
                 async onclick({checked}) {
                     await service.setRuleEnable(rule, !!checked);
                     await checkRefreshPage();
@@ -44,6 +48,8 @@ export default {
             type: 'checkbox',
             checked: await proxy.get(),
             title: chrome.i18n.getMessage('enable'),
+            contexts:['all'],
+            documentUrlPatterns: ['http://*/*', 'https://*/*', 'file://*/*'],
             async onclick({checked}) {
                 await (checked ? proxy.enable() : proxy.disable())
                 proxy.get();
@@ -53,6 +59,8 @@ export default {
             type: 'checkbox',
             checked: !!allowMultipleChoice,
             title: chrome.i18n.getMessage('tip_multiple'),
+            contexts:['all'],
+            documentUrlPatterns: ['http://*/*', 'https://*/*', 'file://*/*'],
             onclick({checked}) {
                 service.setAllowMultipleChoice(!!checked);
             }
@@ -61,6 +69,8 @@ export default {
             type: 'checkbox',
             checked: storage.get('auto-refresh') === 'true',
             title: chrome.i18n.getMessage('tip_refresh'),
+            contexts:['all'],
+            documentUrlPatterns: ['http://*/*', 'https://*/*', 'file://*/*'],
             onclick({checked}) {
                 storage.set('auto-refresh', !!checked);
             }
