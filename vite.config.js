@@ -15,6 +15,13 @@ export default defineConfig({
         }),
     ],
     build: {
+        rollupOptions:{
+            output:{
+                entryFileNames: 'main.js',
+                chunkFileNames:() => `assets/[name].js`,
+                assetFileNames:({name}) => `assets/${name}`
+            }
+        },
         emptyOutDir: false
     }
 })
