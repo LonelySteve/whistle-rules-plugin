@@ -5,13 +5,6 @@ export default {
         });
     },
     refreshCurrentPage() {
-        chrome.tabs.getSelected(tab => {
-            if(tab.url.startsWith('http')){
-                chrome.tabs.executeScript(tab.id, {
-                    code: 'window.location.reload()'
-                }, () => {
-                })
-            }
-        });
+        chrome.tabs.reload();
     }
 }
