@@ -33,7 +33,6 @@ export default {
                     `
                 },
             };
-            console.log(proxyConfig.pacScript.data);
             chrome.proxy.settings.set({value: proxyConfig, scope: 'regular'}, function () {
                 resolve();
             });
