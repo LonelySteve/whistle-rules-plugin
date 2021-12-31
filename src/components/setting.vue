@@ -14,9 +14,8 @@
         <div v-for="item in server.ipv4" class="copy-list">
           <div class="text">{{ item }}</div>
           <span class="btn-copy" :data-clipboard-text="item">
-                                        <i class="el-icon-tickets"></i>
-                                        <i class="el-icon-tickets"></i>
-                                    </span>
+            <el-icon><DocumentCopy/></el-icon>
+          </span>
         </div>
       </el-form-item>
       <el-form-item>
@@ -36,8 +35,9 @@ import {messages} from "../uses/useI18nMessage.js";
 import {allowMultipleChoice, autoRefresh, server, apiUrl, init} from "../uses/useInit.js";
 import {onMounted} from "vue";
 import Clipboard from "clipboard";
+import {DocumentCopy} from "@element-plus/icons-vue";
 
-const {bStorage, bProxy, bService, bContextMenu} = chrome.extension.getBackgroundPage();
+const {bStorage, bService, bContextMenu} = chrome.extension.getBackgroundPage();
 const setAllowMultipleChoice = async (value) => {
   await bService.setAllowMultipleChoice(value);
   await init();
@@ -50,7 +50,7 @@ const setAutoRefresh = () => {
 const handleSetShortcut = () => {
   chrome.tabs.create({url: 'chrome://extensions/shortcuts'})
 };
-onMounted(()=>{
+onMounted(() => {
   new Clipboard('.btn-copy')
 })
 </script>

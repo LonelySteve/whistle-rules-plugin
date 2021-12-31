@@ -24,7 +24,11 @@
     "description": "页面小标题"
   },
   "title2": {
-    "message": "代理信息及设置",
+    "message": "信息及设置",
+    "description": "页面小标题"
+  },
+  "title3": {
+    "message": "黑白名单",
     "description": "页面小标题"
   },
   "titleBackground": {
@@ -77,6 +81,34 @@
   },
   "shortcut": {
     "message": "点击设置快捷键",
+    "description": ""
+  },
+  "list_type": {
+    "message": "名单类型",
+    "description": ""
+  },
+  "white_list": {
+    "message": "白名单",
+    "description": ""
+  },
+  "black_list": {
+    "message": "黑名单",
+    "description": ""
+  },
+  "list_tip_black": {
+    "message": "除名单内域名均可使用代理",
+    "description": ""
+  },
+  "list_tip_white": {
+    "message": "仅名单内域名可使用代理",
+    "description": ""
+  },
+  "list_content": {
+    "message": "内容",
+    "description": ""
+  },
+  "list_tip_content": {
+    "message": "一条记录一行（PAC）",
     "description": ""
   }
 }

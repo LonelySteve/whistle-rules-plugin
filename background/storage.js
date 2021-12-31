@@ -13,11 +13,23 @@ export default {
     removeApiUrl() {
         localStorage.removeItem('whistle-api-url');
     },
-    set(key, name) {
-        localStorage.setItem(key, name);
+    set(key, value) {
+        if(typeof value !== 'string'){
+            try{
+                value = JSON.stringify(value);
+            }catch (e) {
+                value = value.toString();
+            }
+        }
+        localStorage.setItem(key, value);
     },
     get(key) {
-        return localStorage.getItem(key) || '';
+        let value = localStorage.getItem(key) || '';
+        try{
+            value = JSON.parse(value);
+        }catch (e) {
+        }
+        return value;
     },
     remove(key) {
         localStorage.removeItem(key);

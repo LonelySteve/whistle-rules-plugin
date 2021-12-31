@@ -5,6 +5,7 @@ export const messages = {
     btnSave: i18n('btnSave'),
     title1: i18n('title1'),
     title2: i18n('title2'),
+    title3: i18n('title3'),
     defaultRule: i18n('defaultRule'),
     enable: i18n('enable'),
     multiple: i18n('multiple'),
@@ -13,5 +14,12 @@ export const messages = {
     tip_multiple: i18n('tip_multiple'),
     tip_refresh: i18n('tip_refresh'),
     moreSettings: i18n('moreSettings'),
-    shortcut: i18n('shortcut')
+    shortcut: i18n('shortcut'),
+    list_type: i18n('list_type'),
+    white_list: i18n('white_list'),
+    black_list: i18n('black_list'),
+    list_tip_black: i18n('list_tip_black'),
+    list_tip_white: i18n('list_tip_white'),
+    list_content: i18n('list_content'),
+    list_tip_content: i18n('list_tip_content'),
 }

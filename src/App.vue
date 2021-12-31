@@ -9,6 +9,9 @@
         <el-tab-pane :label="messages.title1">
           <rules/>
         </el-tab-pane>
+        <el-tab-pane :label="messages.title3">
+          <special-list/>
+        </el-tab-pane>
         <el-tab-pane :label="messages.title2">
           <setting/>
         </el-tab-pane>
@@ -31,6 +34,7 @@ import UrlSet from "./components/url-set.vue";
 import Rules from "./components/rules.vue";
 import Setting from "./components/setting.vue";
 import {reload} from "./uses/useUtils.js";
+import SpecialList from "./components/special-list.vue";
 
 const {bProxy, bContextMenu} = chrome.extension.getBackgroundPage();
 const setProxyStatus = async (value) => {
@@ -43,37 +47,6 @@ onMounted(() => {
   init();
 })
 </script>
-<style lang="scss" scoped>
-.more-settings {
-  height: 50px;
-  display: flex;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  align-items: center;
-  padding: 0 20px;
-  background: #ffffff;
-  border-top: 1px solid #efefef;
-  box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.2);
-  z-index: 100;
-
-  .label {
-    flex: 1;
-
-    > div {
-      font-size: 12px;
-      color: #999;
-
-      &:first-child {
-        font-size: 14px;
-        color: #333;
-        font-weight: bold;
-      }
-    }
-  }
-}
-</style>
 <style lang="scss">
 .link {
   color: #409EFF;
@@ -84,7 +57,7 @@ onMounted(() => {
 body {
   padding: 0;
   margin: 0;
-  width: 300px;
+  width: 350px;
   font: 14px/1.5 "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -95,6 +68,10 @@ body {
 
 .content {
   padding: 0 5px;
+}
+
+.help {
+  color: #aaaaaa;
 }
 
 .help-inline {
@@ -127,6 +104,36 @@ body {
     max-height: 400px;
     overflow: auto;
     padding-bottom: 20px;
+  }
+}
+
+.more-settings {
+  height: 50px;
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  align-items: center;
+  padding: 0 20px;
+  background: #ffffff;
+  border-top: 1px solid #efefef;
+  box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+
+  .label {
+    flex: 1;
+
+    > div {
+      font-size: 12px;
+      color: #999;
+
+      &:first-child {
+        font-size: 14px;
+        color: #333;
+        font-weight: bold;
+      }
+    }
   }
 }
 </style>

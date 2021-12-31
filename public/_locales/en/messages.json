@@ -27,6 +27,10 @@
     "message": "Info & Settings",
     "description": "页面小标题"
   },
+  "title3": {
+    "message": "Black/White List",
+    "description": "页面小标题"
+  },
   "titleBackground": {
     "message": "Whistle rules management\n=======================\n",
     "description": "图标显示标题"
@@ -77,6 +81,34 @@
   },
   "shortcut": {
     "message": "Click to set shortcut",
+    "description": ""
+  },
+  "list_type": {
+    "message": "List Type",
+    "description": ""
+  },
+  "white_list": {
+    "message": "White List",
+    "description": ""
+  },
+  "black_list": {
+    "message": "Black List",
+    "description": ""
+  },
+  "list_tip_black": {
+    "message": "Only the domains not in the list can use proxy",
+    "description": ""
+  },
+  "list_tip_white": {
+    "message": "Only the domains in the list can use proxy",
+    "description": ""
+  },
+  "list_content": {
+    "message": "Contents",
+    "description": ""
+  },
+  "list_tip_content": {
+    "message": "One record per line (PAC)",
     "description": ""
   }
 }
