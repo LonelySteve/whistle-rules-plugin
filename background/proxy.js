@@ -24,7 +24,7 @@ export default {
                         const list = ${JSON.stringify(list)}[type];
                         function FindProxyForURL(url, host){
                             for (var i = list.length - 1; i >= 0; i--) {
-                                if (dnsDomainIs(host, list[i])) {
+                                if (shExpMatch(host, list[i])) {
                                     return type === 'black' ? 'DIRECT' : ('PROXY ' + proxy);
                                 }
                             }
