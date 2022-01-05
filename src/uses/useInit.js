@@ -10,7 +10,7 @@ const server = ref({});
 const apiUrl = ref(bStorage.getApiUrl());
 const hasInit = ref(false);
 const proxyEnabled = ref(false);
-const autoRefresh = ref(bStorage.get('auto-refresh') === 'true');
+const autoRefresh = ref(bStorage.get('auto-refresh') === true);
 
 const getProxyStatus = async () => {
     proxyEnabled.value = await bProxy.get();

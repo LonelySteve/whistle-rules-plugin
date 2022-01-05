@@ -4,7 +4,7 @@ import storage from "./storage";
 import utils from "./utils";
 
 const checkRefreshPage = async () => {
-    if (storage.get('auto-refresh') === 'true' && await proxy.get()) {
+    if (storage.get('auto-refresh') === true && await proxy.get()) {
         utils.refreshCurrentPage();
     }
 }
@@ -68,7 +68,7 @@ export default {
             })
             chrome.contextMenus.create({
                 type: 'checkbox',
-                checked: storage.get('auto-refresh') === 'true',
+                checked: storage.get('auto-refresh') === true,
                 title: chrome.i18n.getMessage('tip_refresh'),
                 contexts: ['all'],
                 documentUrlPatterns: ['http://*/*', 'https://*/*', 'file://*/*'],
