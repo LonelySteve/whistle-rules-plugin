@@ -4,10 +4,9 @@ export default {
     },
     setApiUrl(value) {
         try {
-            new URL(value);
             localStorage.setItem('whistle-api-url', value);
         } catch (e) {
-
+            console.log(e)
         }
     },
     removeApiUrl() {

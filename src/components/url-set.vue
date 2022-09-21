@@ -17,7 +17,7 @@ import {messages} from "../uses/useI18nMessage";
 import {apiUrl, init} from '../uses/useInit'
 const {bStorage} = chrome.extension.getBackgroundPage();
 const reload = () => {
-  bStorage.setApiUrl(apiUrl);
+  bStorage.setApiUrl(apiUrl.value);
   init(true);
 }
 </script>
