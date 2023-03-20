@@ -1,4 +1,3 @@
-import axios from "axios";
 import storage from "./storage";
 import {stringify} from 'qs'
 
