@@ -4,7 +4,7 @@ import storage from "./storage";
 import utils from "./utils";
 
 const checkRefreshPage = async () => {
-    if (storage.get('auto-refresh') === true && await proxy.get()) {
+    if (await storage.get('auto-refresh') === true && await proxy.get()) {
         utils.refreshCurrentPage();
     }
 }

@@ -36,8 +36,8 @@ import {allowMultipleChoice, autoRefresh, server, apiUrl, init} from "../uses/us
 import {onMounted} from "vue";
 import Clipboard from "clipboard";
 import {DocumentCopy} from "@element-plus/icons-vue";
+import {bStorage, bService, bContextMenu} from '../api'
 
-const {bStorage, bService, bContextMenu} = chrome.extension.getBackgroundPage();
 const setAllowMultipleChoice = async (value) => {
   await bService.setAllowMultipleChoice(value);
   await init();

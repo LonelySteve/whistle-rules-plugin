@@ -35,8 +35,8 @@ import Rules from "./components/rules.vue";
 import Setting from "./components/setting.vue";
 import {reload} from "./uses/useUtils.js";
 import SpecialList from "./components/special-list.vue";
+import {bProxy, bContextMenu} from './api'
 
-const {bProxy, bContextMenu} = chrome.extension.getBackgroundPage();
 const setProxyStatus = async (value) => {
   value ? await bProxy.enable() : await bProxy.disable();
   await getProxyStatus();

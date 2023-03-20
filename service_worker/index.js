@@ -4,11 +4,12 @@ import utils from "./utils";
 import service from "./service";
 import contextMenu from "./contextMenu";
 
-// window.bStorage = storage;
-// window.bProxy = proxy;
-// window.bUtils = utils;
-// window.bService = service;
-// window.bContextMenu = contextMenu;
+
+chrome.windows.bStorage = storage;
+chrome.windows.bProxy = proxy;
+chrome.windows.bUtils = utils;
+chrome.windows.bService = service;
+chrome.windows.bContextMenu = contextMenu;
 (async () => {
     try {
         await service.getInitInfo()
@@ -23,4 +24,11 @@ import contextMenu from "./contextMenu";
     await contextMenu.setMenu();
 })();
 
-
+const scopes = {
+    storage, proxy, service, contextMenu
+}
+chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
+    const {scope, action, params} = message
+    console.log(scope, action, params, await scopes[scope]?.[action]?.(...(params ?? [])))
+    await sendResponse(await scopes[scope]?.[action]?.(...(params ?? [])) ?? null)
+})

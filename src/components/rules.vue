@@ -15,8 +15,7 @@
 import {messages} from "../uses/useI18nMessage.js";
 import {defaultEnabled, rules, init} from "../uses/useInit.js";
 import {reload} from "../uses/useUtils.js";
-
-const {bService, bContextMenu} = chrome.extension.getBackgroundPage();
+import {bService, bContextMenu} from '../api'
 
 const setEnable = async (item, enable) => {
   await bService.setRuleEnable(item, enable);

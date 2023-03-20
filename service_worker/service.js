@@ -13,7 +13,8 @@ export default {
         clientId = data.clientId;
         defaultRules = data.rules.defaultRules;
         return data;
-    }, async setRuleEnable(item, isEnable) {
+    },
+    async setRuleEnable(item, isEnable) {
         return await fetch(isEnable ? `${await apiUrl()}/cgi-bin/rules/select` : `${await apiUrl()}/cgi-bin/rules/unselect`, {
             method: 'post', headers: {
                 Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'
@@ -29,7 +30,8 @@ export default {
                 changed: false
             })
         })
-    }, async changeDefaultRule(isEnable) {
+    },
+    async changeDefaultRule(isEnable) {
         return await fetch(isEnable ? `${await apiUrl()}/cgi-bin/rules/enable-default` : `${await apiUrl()}/cgi-bin/rules/disable-default`, {
             method: 'post', headers: {
                 Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'
@@ -45,7 +47,8 @@ export default {
                 icon: 'checkbox'
             })
         })
-    }, async setAllowMultipleChoice(isAllow) {
+    },
+    async setAllowMultipleChoice(isAllow) {
         return await fetch(`${await apiUrl()}/cgi-bin/rules/allow-multiple-choice`, {
             method: 'post', headers: {
                 Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'
