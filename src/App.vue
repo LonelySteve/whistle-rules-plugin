@@ -79,8 +79,8 @@ body {
   color: #aaaaaa;
 }
 
-.el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
-  margin-bottom: 5px;
+.el-form-item {
+  margin-bottom: 5px !important;
 }
 
 .el-form-item__label {

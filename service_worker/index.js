@@ -1,15 +1,8 @@
 import storage from "./storage";
 import proxy from "./proxy";
-import utils from "./utils";
 import service from "./service";
 import contextMenu from "./contextMenu";
 
-
-chrome.windows.bStorage = storage;
-chrome.windows.bProxy = proxy;
-chrome.windows.bUtils = utils;
-chrome.windows.bService = service;
-chrome.windows.bContextMenu = contextMenu;
 (async () => {
     try {
         await service.getInitInfo()

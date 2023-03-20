@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-    <el-form label-width="80px" size="small">
+    <el-form label-width="80px">
       <el-form-item :label="messages.multiple">
         <el-switch v-model="allowMultipleChoice" @change="setAllowMultipleChoice"></el-switch>
         <span class="help-inline">{{ messages.tip_multiple }}</span>
@@ -56,11 +56,11 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
-
 .copy-list {
   display: flex;
   align-items: center;
   border-bottom: 1px dashed #efefef;
+
 
   .text {
     flex: 1;
