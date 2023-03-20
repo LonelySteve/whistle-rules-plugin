@@ -3,15 +3,12 @@ import {defineConfig} from "vite";
 const path = require('path');
 
 export default defineConfig({
-    base: path.join(__dirname, './background/'),
     build: {
-        rollupOptions: {
-            input: 'background/index.js'
-        },
         lib: {
-            formats: ['iife'],
-            name: 'background',
-            fileName: () => 'background.js'
+            entry: 'service_worker/index.js',
+            formats: ['es'],
+            name: 'service_worker',
+            fileName: () => 'service_worker.js'
         },
         emptyOutDir: false
     }

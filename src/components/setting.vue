@@ -1,6 +1,6 @@
 <template>
   <div class="content">
-    <el-form label-width="80px" size="mini">
+    <el-form label-width="80px" size="small">
       <el-form-item :label="messages.multiple">
         <el-switch v-model="allowMultipleChoice" @change="setAllowMultipleChoice"></el-switch>
         <span class="help-inline">{{ messages.tip_multiple }}</span>
@@ -36,8 +36,8 @@ import {allowMultipleChoice, autoRefresh, server, apiUrl, init} from "../uses/us
 import {onMounted} from "vue";
 import Clipboard from "clipboard";
 import {DocumentCopy} from "@element-plus/icons-vue";
+import {bStorage, bService, bContextMenu} from '../api'
 
-const {bStorage, bService, bContextMenu} = chrome.extension.getBackgroundPage();
 const setAllowMultipleChoice = async (value) => {
   await bService.setAllowMultipleChoice(value);
   await init();
@@ -69,6 +69,7 @@ onMounted(() => {
   .btn-copy {
     cursor: pointer;
     color: #409EFF;
+    margin-left: 5px;
 
     i:first-child {
       transform: translate(15px, -2px);

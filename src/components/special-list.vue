@@ -19,12 +19,12 @@
 <script setup>
 import {computed, onMounted, reactive, ref, toRaw} from "vue";
 import {messages} from "../uses/useI18nMessage.js";
+import {bStorage, bProxy} from '../api'
 
-const {bStorage, bProxy} = chrome.extension.getBackgroundPage();
 const TYPE_KEY = 'special-type';
 const LIST_KEY = 'special-list';
-const type = ref(bStorage.get(TYPE_KEY) || 'black');
-const list = reactive(bStorage.get(LIST_KEY) || {
+const type = ref('black');
+const list = reactive({
   black: [],
   white: [],
 });
@@ -37,15 +37,20 @@ const content = computed({
   }
 });
 const save = async () => {
-  bStorage.set(TYPE_KEY, type.value);
-  bStorage.set(LIST_KEY, toRaw(list));
-  bProxy.initList();
+  await bStorage.set(TYPE_KEY, type.value);
+  await bStorage.set(LIST_KEY, toRaw(list));
+  await bProxy.initList();
   if (await bProxy.get()) {
-    bProxy.enable();
+    await bProxy.enable();
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
+  type.value = (await bStorage.get(TYPE_KEY)) || 'black';
+  Object.assign(list, (await bStorage.get(LIST_KEY)) || {
+    black: [],
+    white: [],
+  })
 })
 </script>
 
