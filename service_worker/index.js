@@ -27,8 +27,17 @@ chrome.windows.bContextMenu = contextMenu;
 const scopes = {
     storage, proxy, service, contextMenu
 }
-chrome.runtime.onMessage.addListener(async (message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const {scope, action, params} = message
-    console.log(scope, action, params, await scopes[scope]?.[action]?.(...(params ?? [])))
-    await sendResponse(await scopes[scope]?.[action]?.(...(params ?? [])) ?? null)
+    const fn = scopes[scope]?.[action]
+    if (fn) {
+        Promise.resolve(fn(...(params || []))).then(data => {
+            sendResponse(data)
+        }).catch(() => {
+            sendResponse()
+        })
+    } else {
+        sendResponse()
+    }
+    return true
 })

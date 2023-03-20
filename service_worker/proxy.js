@@ -1,7 +1,7 @@
 import storage from "./storage.js";
 import utils from "./utils.js";
 
-const fetchList = async () => {
+const initList = async () => {
     const type = (await storage.get('special-type')) || 'black';
     const list = (await storage.get('special-list')) || {
         black: [],
@@ -14,7 +14,7 @@ const fetchList = async () => {
 export default {
     enable() {
         return new Promise(async resolve => {
-            const {type, list} = await fetchList();
+            const {type, list} = await initList();
             let proxyConfig = {
                 mode: 'pac_script',
                 pacScript: {
@@ -57,6 +57,6 @@ export default {
             });
         });
     },
-    initList: fetchList
+    initList
 }
 

@@ -6,5 +6,7 @@ export default {
         return await sendMessage({scope: 'proxy', action: 'disable'})
     }, async get() {
         return await sendMessage({scope: 'proxy', action: 'get'})
+    }, async initList() {
+        return await sendMessage({scope: 'proxy', action: 'initList'})
     }
 }
