@@ -1,6 +1,6 @@
 export default {
     setTitle(title) {
-        chrome.browserAction.setTitle({
+        chrome.action.setTitle({
             title: `${chrome.i18n.getMessage('titleBackground')}${title}`
         });
     },

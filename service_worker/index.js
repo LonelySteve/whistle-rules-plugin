@@ -4,11 +4,11 @@ import utils from "./utils";
 import service from "./service";
 import contextMenu from "./contextMenu";
 
-window.bStorage = storage;
-window.bProxy = proxy;
-window.bUtils = utils;
-window.bService = service;
-window.bContextMenu = contextMenu;
+// window.bStorage = storage;
+// window.bProxy = proxy;
+// window.bUtils = utils;
+// window.bService = service;
+// window.bContextMenu = contextMenu;
 (async () => {
     try {
         await service.getInitInfo()
