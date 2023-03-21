@@ -71,6 +71,7 @@ export default {
                     case 'action:defaultRule':
                         await service.changeDefaultRule(!!checked);
                         await checkRefreshPage();
+                        await service.getInitInfo()
                         break
                     case 'action:proxy':
                         await (checked ? proxy.enable() : proxy.disable())
@@ -86,6 +87,7 @@ export default {
                         const rule = rules.find(item => item.name === menuItemId)
                         await service.setRuleEnable(rule, !!checked);
                         await checkRefreshPage();
+                        await service.getInitInfo()
                 }
             })
         } catch (e) {
