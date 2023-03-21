@@ -1,5 +1,6 @@
 import storage from "./storage";
 import {stringify} from 'qs'
+import utils from './utils.js'
 
 let clientId;
 let defaultRules;
@@ -11,6 +12,11 @@ export default {
         const data = await res.json()
         clientId = data.clientId;
         defaultRules = data.rules.defaultRules;
+        let rulesActive = data.rules.list?.filter(item => item.selected)?.length ?? 0
+        if (!data.rules.defaultRulesIsDisabled) {
+            rulesActive++
+        }
+        utils.setBadge(rulesActive)
         return data;
     },
     async setRuleEnable(item, isEnable) {

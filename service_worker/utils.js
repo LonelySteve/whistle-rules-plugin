@@ -6,5 +6,9 @@ export default {
     },
     refreshCurrentPage() {
         chrome.tabs.reload();
+    },
+    setBadge(text) {
+        chrome.action.setBadgeBackgroundColor({color: '#34e194'})
+        chrome.action.setBadgeText({text: text ? text.toString() : ''})
     }
 }
