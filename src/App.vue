@@ -3,8 +3,8 @@
     <el-card v-if="!hasInit">
       {{ messages.loading }}
     </el-card>
-    <url-set v-if="hasInit && !rules"/>
-    <div v-if="rules" class="main-content">
+    <url-set @url-set="showSetUrl = false" v-if="hasInit && (!rules || showSetUrl)"/>
+    <div v-if="rules && !showSetUrl" class="main-content">
       <el-tabs type="border-card">
         <el-tab-pane :label="messages.title1">
           <rules/>
@@ -13,7 +13,7 @@
           <special-list/>
         </el-tab-pane>
         <el-tab-pane :label="messages.title2">
-          <setting/>
+          <setting @change-proxy="showSetUrl = true"/>
         </el-tab-pane>
       </el-tabs>
       <div class="more-settings">
@@ -27,25 +27,26 @@
   </div>
 </template>
 <script setup>
-import {proxyEnabled, hasInit, rules, init, getProxyStatus} from "./uses/useInit.js";
-import {messages} from "./uses/useI18nMessage.js";
-import {onMounted} from "vue";
-import UrlSet from "./components/url-set.vue";
-import Rules from "./components/rules.vue";
-import Setting from "./components/setting.vue";
-import {reload} from "./uses/useUtils.js";
-import SpecialList from "./components/special-list.vue";
-import {bProxy, bContextMenu} from './api'
+import {proxyEnabled, hasInit, rules, init, getProxyStatus} from './uses/useInit.js';
+import {messages} from './uses/useI18nMessage.js';
+import {onMounted, ref} from 'vue';
+import UrlSet from './components/url-set.vue';
+import Rules from './components/rules.vue';
+import Setting from './components/setting.vue';
+import {reload} from './uses/useUtils.js';
+import SpecialList from './components/special-list.vue';
+import {bProxy, bContextMenu} from './api';
 
 const setProxyStatus = async (value) => {
   value ? await bProxy.enable() : await bProxy.disable();
   await getProxyStatus();
   await reload();
   await bContextMenu.setMenu();
-}
+};
+const showSetUrl = ref(false);
 onMounted(() => {
   init();
-})
+});
 </script>
 <style lang="scss">
 .link {

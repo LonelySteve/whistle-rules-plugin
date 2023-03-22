@@ -1,4 +1,4 @@
-import {onBeforeMount, ref} from "vue";
+import {ref} from "vue";
 import {bStorage, bProxy, bService} from '../api'
 
 const clientId = ref('');
@@ -14,7 +14,6 @@ const autoRefresh = ref(false);
 
 ;(async () =>{
     apiUrl.value = await bStorage.getApiUrl()
-    console.log(await bStorage.getApiUrl())
     autoRefresh.value = (await bStorage.get('auto-refresh')) === true
 })()
 const getProxyStatus = async () => {

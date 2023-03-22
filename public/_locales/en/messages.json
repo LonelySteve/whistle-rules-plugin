@@ -83,6 +83,10 @@
     "message": "Click to set shortcut",
     "description": ""
   },
+  "change_proxy_service": {
+    "message": "Change proxy service",
+    "description": ""
+  },
   "list_type": {
     "message": "List Type",
     "description": ""

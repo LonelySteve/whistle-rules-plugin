@@ -15,6 +15,7 @@ export const messages = {
     tip_refresh: i18n('tip_refresh'),
     moreSettings: i18n('moreSettings'),
     shortcut: i18n('shortcut'),
+    change_proxy_service: i18n('change_proxy_service'),
     list_type: i18n('list_type'),
     white_list: i18n('white_list'),
     black_list: i18n('black_list'),

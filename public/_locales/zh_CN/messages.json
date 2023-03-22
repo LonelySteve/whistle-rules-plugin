@@ -83,6 +83,10 @@
     "message": "点击设置快捷键",
     "description": ""
   },
+  "change_proxy_service": {
+    "message": "更换代理地址",
+    "description": ""
+  },
   "list_type": {
     "message": "名单类型",
     "description": ""

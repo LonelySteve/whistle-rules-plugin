@@ -17,9 +17,11 @@ import {messages} from "../uses/useI18nMessage";
 import {apiUrl, init} from '../uses/useInit'
 import {bStorage} from '../api'
 
+const emit = defineEmits(['url-set'])
 const reload = () => {
   bStorage.setApiUrl(apiUrl.value);
   init(true);
+  emit('url-set')
 }
 </script>
 <style scoped lang="scss">

@@ -11,12 +11,15 @@
       </el-form-item>
       <el-form-item label="Port">{{ server.port }}</el-form-item>
       <el-form-item label="IPv4">
-        <div v-for="item in server.ipv4" class="copy-list">
+        <div v-for="item in ipv4" class="copy-list">
           <div class="text">{{ item }}</div>
           <span class="btn-copy" :data-clipboard-text="item">
             <el-icon><DocumentCopy/></el-icon>
           </span>
         </div>
+      </el-form-item>
+      <el-form-item>
+        <a @click="emit('change-proxy')" target="_blank" class="link">{{ messages.change_proxy_service }}</a>
       </el-form-item>
       <el-form-item>
         <a @click="handleSetShortcut" target="_blank" class="link">{{ messages.shortcut }}</a>
@@ -31,12 +34,12 @@
 </template>
 
 <script setup>
-import {messages} from "../uses/useI18nMessage.js";
-import {allowMultipleChoice, autoRefresh, server, apiUrl, init} from "../uses/useInit.js";
-import {onMounted} from "vue";
-import Clipboard from "clipboard";
-import {DocumentCopy} from "@element-plus/icons-vue";
-import {bStorage, bService, bContextMenu} from '../api'
+import {messages} from '../uses/useI18nMessage.js';
+import {allowMultipleChoice, autoRefresh, server, apiUrl, init} from '../uses/useInit.js';
+import {computed, onMounted, ref} from 'vue';
+import Clipboard from 'clipboard';
+import {DocumentCopy} from '@element-plus/icons-vue';
+import {bStorage, bService, bContextMenu} from '../api';
 
 const setAllowMultipleChoice = async (value) => {
   await bService.setAllowMultipleChoice(value);
@@ -46,13 +49,26 @@ const setAllowMultipleChoice = async (value) => {
 const setAutoRefresh = () => {
   bStorage.set('auto-refresh', autoRefresh.value);
   bContextMenu.setMenu();
-}
+};
+
+const ipv4 = computed(() => {
+  try {
+    const url = new URL(apiUrl.value);
+    if (!['127.0.0.1', 'localhost'].includes(url.hostname)) {
+      return [url.hostname];
+    }
+  } catch (e) {
+  }
+  return server.value.ipv4;
+});
+
+const emit = defineEmits(['change-proxy']);
 const handleSetShortcut = () => {
-  chrome.tabs.create({url: 'chrome://extensions/shortcuts'})
+  chrome.tabs.create({url: 'chrome://extensions/shortcuts'});
 };
 onMounted(() => {
-  new Clipboard('.btn-copy')
-})
+  new Clipboard('.btn-copy');
+});
 </script>
 
 <style scoped lang="scss">
