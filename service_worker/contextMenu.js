@@ -36,6 +36,7 @@ export default {
                 type: 'separator'
             });
             rules.forEach(rule => {
+                if (rule.name.match(/^\r/)) return
                 chrome.contextMenus.create({
                     id: rule.name,
                     title: rule.name,
