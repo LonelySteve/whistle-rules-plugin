@@ -12,7 +12,7 @@
     "description": "加载中"
   },
   "tipFailed": {
-    "message": "Load failed, please make sure that whistle is running and the following url is correct (if not, please input the correct url).",
+    "message": "Load failed, please make sure that whistle is running (If a password is set, please make sure it was opened and logged in in the browser) and the following url is correct (if not, please input the correct url).",
     "description": "规则加载失败提示"
   },
   "btnSave": {
