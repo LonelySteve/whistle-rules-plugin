@@ -11,7 +11,7 @@
     </el-form-item>
     <el-form-item :label="messages.list_content">
       <el-input v-model="content" type="textarea" rows="10" @blur="save"></el-input>
-      <div class="help">{{ messages.list_tip_content }}</div>
+      <div class="help">{{ type === 'white' ? messages.list_tip_content_pac : messages.list_tip_content_bypass }}</div>
     </el-form-item>
   </el-form>
 </template>

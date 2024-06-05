@@ -111,8 +111,12 @@
     "message": "内容",
     "description": ""
   },
-  "list_tip_content": {
+  "list_tip_content_pac": {
     "message": "一条记录一行（PAC）",
+    "description": ""
+  },
+  "list_tip_content_bypass": {
+    "message": "一条记录一行（Bypass）",
     "description": ""
   }
 }

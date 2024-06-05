@@ -111,8 +111,12 @@
     "message": "Contents",
     "description": ""
   },
-  "list_tip_content": {
+  "list_tip_content_pac": {
     "message": "One record per line (PAC)",
+    "description": ""
+  },
+  "list_tip_content_bypass": {
+    "message": "One record per line (Bypass)",
     "description": ""
   }
 }
