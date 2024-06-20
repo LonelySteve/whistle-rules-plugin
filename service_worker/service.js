@@ -5,10 +5,25 @@ import utils from './utils.js'
 let clientId;
 let defaultRules;
 
-const apiUrl = async () => (await storage.getApiUrl())?.replace(/\/$/, '');
+/**
+ * 获取api地址及认证
+ * @return {Promise<{url: *}|{authorization: string, url: string}>}
+ */
+const apiUrl = async () => {
+  const url = (await storage.getApiUrl())?.replace(/\/$/, '')
+  if (!url) return {url}
+  const {origin, username, password} = new URL(url)
+  if (username || password) {
+    return {
+      url: origin,
+      authorization: 'Basic ' + btoa(`${username}:${password}`)
+    }
+  }
+};
 export default {
   async getInitInfo() {
-    const res = await fetch(`${await apiUrl()}/cgi-bin/init?_=${new Date().getTime()}`)
+    const {url, authorization} = await apiUrl()
+    const res = await fetch(`${url}/cgi-bin/init?_=${new Date().getTime()}`, {headers: {authorization}})
     const data = await res.json()
     clientId = data.clientId;
     defaultRules = data.rules.defaultRules;
@@ -20,9 +35,11 @@ export default {
     return data;
   },
   async setRuleEnable(item, isEnable) {
-    return await fetch(isEnable ? `${await apiUrl()}/cgi-bin/rules/select` : `${await apiUrl()}/cgi-bin/rules/unselect`, {
+    const {url, authorization} = await apiUrl()
+    return await fetch(isEnable ? `${url}/cgi-bin/rules/select` : `${url}/cgi-bin/rules/unselect`, {
       method: 'post', headers: {
-        Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'
+        Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded',
+        authorization
       }, body: stringify({
         clientId,
         name: item.name,
@@ -37,9 +54,11 @@ export default {
     })
   },
   async changeDefaultRule(isEnable) {
-    return await fetch(isEnable ? `${await apiUrl()}/cgi-bin/rules/enable-default` : `${await apiUrl()}/cgi-bin/rules/disable-default`, {
+    const {url, authorization} = await apiUrl()
+    return await fetch(isEnable ? `${url}/cgi-bin/rules/enable-default` : `${url}/cgi-bin/rules/disable-default`, {
       method: 'post', headers: {
-        Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'
+        Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded',
+        authorization
       }, body: stringify({
         clientId,
         name: 'Default',
@@ -54,9 +73,11 @@ export default {
     })
   },
   async setAllowMultipleChoice(isAllow) {
-    return await fetch(`${await apiUrl()}/cgi-bin/rules/allow-multiple-choice`, {
+    const {url, authorization} = await apiUrl()
+    return await fetch(`${url}/cgi-bin/rules/allow-multiple-choice`, {
       method: 'post', headers: {
-        Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded'
+        Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded',
+        authorization
       }, body: stringify({
         clientId, allowMultipleChoice: isAllow ? 1 : 0
       })
