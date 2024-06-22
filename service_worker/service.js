@@ -19,6 +19,9 @@ const apiUrl = async () => {
       authorization: 'Basic ' + btoa(`${username}:${password}`)
     }
   }
+  return {
+    url: origin
+  }
 };
 export default {
   async getInitInfo() {
