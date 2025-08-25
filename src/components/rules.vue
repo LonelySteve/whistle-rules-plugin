@@ -4,21 +4,21 @@
       <div class="name">{{ messages.defaultRule }}</div>
       <el-switch :model-value="defaultEnabled"></el-switch>
     </div>
-    <el-menu>
-      <template v-for="item in rules" :key="item.index">
-        <el-sub-menu v-if="item.children" :index="item.index">
+    <el-menu v-if="defaultOpenedList !== undefined" :default-openeds="defaultOpenedList" @close="handleClose" @open="handleOpen">
+      <template v-for="item in rules" :key="item.name">
+        <el-sub-menu v-if="item.children" :index="`g-${item.name}`">
           <template #title>{{
-              item.name
+            item.name
             }}（<span style="color: #01d301; font-weight: bold">{{
                 item.children.filter(item => item.selected).length
               }}</span>/{{ item.children.length }}）
           </template>
-          <el-menu-item class="item" v-for="child in item.children" :index="child.index" @click="change(child)">
+          <el-menu-item class="item" v-for="child in item.children" :index="child.name" @click="change(child)">
             <div class="name">{{ child.name }}</div>
             <el-switch :model-value="child.selected"></el-switch>
           </el-menu-item>
         </el-sub-menu>
-        <el-menu-item class="item" v-else :index="item.index" @click="change(item)">
+        <el-menu-item class="item" v-else :index="item.name" @click="change(item)">
           <div class="name">{{ item.name }}</div>
           <el-switch :model-value="item.selected"></el-switch>
         </el-menu-item>
@@ -31,7 +31,26 @@
 import {messages} from "../uses/useI18nMessage.js";
 import {defaultEnabled, rules, init} from "../uses/useInit.js";
 import {reload} from "../uses/useUtils.js";
-import {bService, bContextMenu} from '../api'
+import {bService, bContextMenu, bStorage} from '../api'
+import {ref, watch, onBeforeMount} from "vue";
+
+const WHISTLE_OPENED_GROUP_LIST_KEY = 'whistle-opened-group-list'
+
+const defaultOpenedList = ref();
+
+watch(defaultOpenedList, value => {
+  bStorage.set(WHISTLE_OPENED_GROUP_LIST_KEY, value)
+})
+onBeforeMount(async () => {
+  defaultOpenedList.value = (await bStorage.get(WHISTLE_OPENED_GROUP_LIST_KEY)) ?? []
+})
+const handleOpen = (key) => {
+  defaultOpenedList.value = [...new Set([...defaultOpenedList.value ?? [], key])];
+}
+
+const handleClose = (key) => {
+  defaultOpenedList.value = (defaultOpenedList.value ?? []).filter(item => item !== key);
+}
 
 const setEnable = async (item, enable) => {
   await bService.setRuleEnable(item, enable);
