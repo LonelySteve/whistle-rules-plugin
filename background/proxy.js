@@ -15,40 +15,40 @@ initList();
 export default {
     enable() {
         return new Promise(resolve => {
+            let proxyUrl = new URL(bStorage.getApiUrl())
             let proxyConfig = {
-                mode: 'pac_script',
-                pacScript: {
-                    data: `
-                        let proxy = '${new URL(bStorage.getApiUrl()).host}'
-                        const type = '${type}';
-                        const list = ${JSON.stringify(list)}[type];
-                        function FindProxyForURL(url, host){
-                            for (var i = list.length - 1; i >= 0; i--) {
-                                if (shExpMatch(host, list[i])) {
-                                    return type === 'black' ? 'DIRECT' : ('PROXY ' + proxy);
-                                }
-                            }
-                            return type === 'black' ? ('PROXY ' + proxy) : 'DIRECT';
-                        }
-                    `
-                },
+                mode: 'fixed_servers',
+                rules: {
+                    bypassList: ["<-loopback>"],
+                    proxyForHttp: {
+                        scheme: "http",
+                        host: proxyUrl.hostname,
+                        port: +proxyUrl.port
+                    },
+                    proxyForHttps: {
+                        scheme: "http",
+                        host: proxyUrl.hostname,
+                        port: +proxyUrl.port
+                    }
+                }
             };
-            chrome.proxy.settings.set({value: proxyConfig, scope: 'regular'}, function () {
+
+            chrome.proxy.settings.set({ value: proxyConfig, scope: 'regular' }, function () {
                 resolve();
             });
         });
     },
     disable() {
         return new Promise(resolve => {
-            chrome.proxy.settings.set({value: {mode: 'system'}, scope: 'regular'}, function () {
+            chrome.proxy.settings.set({ value: { mode: 'system' }, scope: 'regular' }, function () {
                 resolve();
             })
         });
     },
     get() {
         return new Promise(resolve => {
-            chrome.proxy.settings.get({incognito: false}, config => {
-                let hasEnableWhistleProxy = config.value.mode === 'pac_script';
+            chrome.proxy.settings.get({ incognito: false }, config => {
+                let hasEnableWhistleProxy = config.value.mode === 'fixed_servers';
                 hasEnableWhistleProxy ? bUtils.setTitle(`${chrome.i18n.getMessage('enableTipBackground')}${bStorage.getApiUrl()}`) : bUtils.setTitle(chrome.i18n.getMessage('disableTipBackground'));
                 chrome.browserAction.setIcon({
                     path: hasEnableWhistleProxy ? 'icon.png' : 'icon_disabled.png'
